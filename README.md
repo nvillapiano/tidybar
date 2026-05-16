@@ -1,6 +1,6 @@
 # TidyBar
 
-A lightweight macOS menubar manager. One chevron toggle — click `‹` to collapse your overflow icons, click `›` to bring them back.
+A lightweight macOS menubar manager. One chevron toggle — click `‹` to hide your overflow icons behind a solid overlay, click `›` to bring them back.
 
 Inspired by [Bartender](https://www.macbartender.com/) and [Ice](https://github.com/jordanbaird/Ice), built from scratch as a minimal open-source alternative.
 
@@ -8,61 +8,61 @@ Inspired by [Bartender](https://www.macbartender.com/) and [Ice](https://github.
 
 ## Features
 
-- **One-click toggle** — a single `‹` / `›` chevron in your menubar hides or restores everything to its left
-- **Zero configuration** — drag the toggle to set your cutoff point, that's it
-- **Non-destructive** — icons are moved off-screen, not killed; they restore perfectly
+- **One-click toggle** — a single `‹` / `›` chevron hides or restores everything to its left
+- **Solid color overlay** — covers hidden icons with a color you pick; eyedropper included
+- **Live settings** — color and position changes apply instantly while the overlay is open
+- **Right-click menu** — Hide/Show, Settings, About, and Quit from the chevron
 - **Respects system icons** — Clock, Control Center, Spotlight, and other Apple items are never touched
-- **Clean exit** — all icons are restored when TidyBar quits
+- **Clean exit** — overlay is removed when TidyBar quits
 
 ## Requirements
 
 - macOS 13 Ventura or later
-- Accessibility permission (granted once on first launch)
+- [xcodegen](https://github.com/yonaskolb/XcodeGen) (`brew install xcodegen`)
 
-## Installation
+## Install
 
-### Build from source
+```sh
+git clone https://github.com/nvillapiano/tidybar.git
+cd tidybar
+make install
+```
 
-1. Clone the repo:
-   ```sh
-   git clone https://github.com/yourusername/TidyBar.git
-   cd TidyBar
-   ```
+That's it. TidyBar will appear in your menubar. If macOS blocks the app on first launch, go to **System Settings → Privacy & Security** and click **Open Anyway**.
 
-2. Install [xcodegen](https://github.com/yonaskolb/XcodeGen) if you don't have it:
-   ```sh
-   brew install xcodegen
-   ```
+## Build commands
 
-3. Generate the Xcode project and open it:
-   ```sh
-   xcodegen generate
-   open TidyBar.xcodeproj
-   ```
+Run these from the project directory:
 
-4. In Xcode, set your signing Team under **Signing & Capabilities**, then press **Cmd+R**.
-
-### First launch
-
-TidyBar will show an onboarding window asking for Accessibility access. Click **Open System Settings** and enable TidyBar under **Privacy & Security → Accessibility**. The app activates automatically — no restart needed.
+| Command | What it does |
+|---|---|
+| `make build` | Builds a Release `.app` into `.build/` |
+| `make install` | Builds and copies to `/Applications` |
+| `make run` | Builds and launches immediately |
+| `make uninstall` | Removes `/Applications/TidyBar.app` |
+| `make clean` | Deletes the `.build` folder |
 
 ## Usage
 
 | Action | Result |
 |---|---|
-| Click `‹` | Hides all menubar icons to the left of the toggle |
-| Click `›` | Restores all hidden icons |
+| Left-click `‹` | Shows the overlay, hiding icons to the left |
+| Left-click `›` | Removes the overlay, restoring icons |
+| Right-click `‹` | Opens the context menu |
 | **Cmd+drag** `‹` | Repositions the toggle (standard macOS behavior) |
+
+### Settings
+
+Right-click the chevron and choose **Settings…** to configure:
+
+- **Color** — pick any color with the system color picker; use the eyedropper to sample your menubar
+- **Left edge** — how far left the overlay extends; nudge with `←` `→` keys
 
 ## How it works
 
-TidyBar uses the macOS [Accessibility API](https://developer.apple.com/documentation/applicationservices/axuielement_h) to discover and reposition other apps' menubar item windows. On hide, icons are moved to an off-screen coordinate (`-10000, -10000`). On show, they're moved back to their original positions. No private APIs are used.
+TidyBar places a borderless `NSPanel` at window level 26 (one above the status bar) to cover the overflow zone. No icons are moved or killed — they're simply hidden behind the overlay and fully restored on dismiss. No Accessibility permission required.
 
-Because the Accessibility API requires cross-process window access, TidyBar cannot be sandboxed and is therefore not available on the Mac App Store.
-
-## Distribution
-
-Distribute as a notarized `.app` or DMG. The app is not sandboxed, so Mac App Store distribution is not possible.
+Because TidyBar is not sandboxed it cannot be distributed via the Mac App Store.
 
 ## License
 
