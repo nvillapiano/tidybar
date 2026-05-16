@@ -6,6 +6,5 @@ struct MenuBarItem {
     let ownerPID: pid_t
     let ownerName: String
     let frame: CGRect
-    let originalPosition: CGPoint
-    var isHidden: Bool = false
+    var originalPosition: CGPoint
 }

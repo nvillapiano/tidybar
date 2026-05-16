@@ -29,6 +29,7 @@ targets:
       properties:
         LSUIElement: true
         NSAccessibilityUsageDescription: "TidyBar needs Accessibility access to show and hide menubar icons."
+        NSScreenCaptureUsageDescription: "TidyBar captures the menu bar once to create a matching overlay background."
         LSMinimumSystemVersion: "13.0"
         CFBundleName: TidyBar
         CFBundleDisplayName: TidyBar
@@ -38,6 +39,9 @@ targets:
         CFBundlePackageType: APPL
     entitlements:
       path: TidyBar/TidyBar.entitlements
+      properties:
+        com.apple.security.app-sandbox: false
+        com.apple.security.automation.apple-events: true
     settings:
       base:
         INFOPLIST_FILE: TidyBar/Resources/Info.plist

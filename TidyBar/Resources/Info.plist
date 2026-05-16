@@ -26,5 +26,7 @@
 	<true/>
 	<key>NSAccessibilityUsageDescription</key>
 	<string>TidyBar needs Accessibility access to show and hide menubar icons.</string>
+	<key>NSScreenCaptureUsageDescription</key>
+	<string>TidyBar captures the menu bar once to create a matching overlay background.</string>
 </dict>
 </plist>
