@@ -9,17 +9,27 @@ TidyBar uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
-## [1.0.0] — 2026-05-15
+## [1.0.0] — 2026-05-16
 
 ### Added
-- Menubar toggle chevron (`‹` / `›`) to hide and show overflow icons
-- Accessibility API–based hide/show: icons are moved off-screen and restored to original positions
-- Automatic discovery of all non-Apple menubar item windows via `CGWindowListCopyWindowInfo`
-- Apple system process filter — Clock, Control Center, Spotlight, Siri and other `com.apple.*` items are never touched
-- Onboarding window with deep link to System Settings for Accessibility permission grant
-- Polling-based permission detection — activates automatically once access is granted, no restart required
-- Icons restored on quit so nothing is left stranded off-screen
+- Menubar toggle chevron (`‹` / `›`) — left-click to hide overflow icons, click again to restore
+- Solid color overlay covers the hidden zone; fully configurable in Settings
+- Color picker with eyedropper to sample any color from the screen
+- Overlay left-edge slider (100–900 px) with live preview and `←` `→` arrow key support
+- Right-click context menu — Hide/Show, Settings…, About TidyBar, Quit
+- About panel with app description via `orderFrontStandardAboutPanel`
+- Real-time overlay refresh — color and position changes apply instantly while overlay is open
+- Rescue mode — on startup, any menubar icons stranded off-screen by a previous session are automatically restored via the Accessibility API
 - Multi-monitor support — menubar region detection across all connected screens
+- `make install` build pipeline — no Xcode required after initial setup
+- Launch at Login toggle (via `SMAppService`)
 
-[Unreleased]: https://github.com/yourusername/TidyBar/compare/v1.0.0...HEAD
-[1.0.0]: https://github.com/yourusername/TidyBar/releases/tag/v1.0.0
+### Technical
+- `NSPanel` at window level 26 (one above `NSStatusBarWindowLevel`) covers the overflow zone
+- `NSVisualEffectView(.menu)` replaced by configurable solid `NSColor` for reliability
+- Overlay color stored as sRGB components in `UserDefaults`; `StorableColor` bridges SwiftUI `Color` ↔ `AppStorage`
+- `NSEvent` local monitor handles arrow key input in Settings independent of SwiftUI focus state
+- `UserDefaults.didChangeNotification` drives live overlay refresh from `StatusBarController`
+
+[Unreleased]: https://github.com/nvillapiano/tidybar/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/nvillapiano/tidybar/releases/tag/v1.0.0

@@ -25,6 +25,6 @@
 	<key>LSUIElement</key>
 	<true/>
 	<key>NSAccessibilityUsageDescription</key>
-	<string>TidyBar needs Accessibility access to show and hide menubar icons.</string>
+	<string>TidyBar uses Accessibility access to restore any menubar icons that were left off-screen by a previous session.</string>
 </dict>
 </plist>

@@ -117,11 +117,6 @@ final class MenuBarItemManager {
 
     private let positionKeyPrefix = "tidybar.pos."
 
-    private func savePosition(_ pos: CGPoint, for name: String) {
-        UserDefaults.standard.set(["x": Double(pos.x), "y": Double(pos.y)],
-                                  forKey: positionKeyPrefix + name)
-    }
-
     private func loadPosition(for name: String) -> CGPoint? {
         guard let d = UserDefaults.standard.dictionary(forKey: positionKeyPrefix + name) as? [String: Double],
               let x = d["x"], let y = d["y"] else { return nil }

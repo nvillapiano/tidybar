@@ -28,7 +28,7 @@ targets:
       path: TidyBar/Resources/Info.plist
       properties:
         LSUIElement: true
-        NSAccessibilityUsageDescription: "TidyBar needs Accessibility access to show and hide menubar icons."
+        NSAccessibilityUsageDescription: "TidyBar uses Accessibility access to restore any menubar icons that were left off-screen by a previous session."
         LSMinimumSystemVersion: "13.0"
         CFBundleName: TidyBar
         CFBundleDisplayName: TidyBar
