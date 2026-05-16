@@ -8,11 +8,13 @@ final class StatusBarController {
     private let overlay = MenuBarOverlayWindow()
     private var isOverflowHidden = false
     private var settingsController: SettingsWindowController?
+    private var defaultsObserver: NSObjectProtocol?
 
     init() {
         itemManager = MenuBarItemManager()
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
         configureButton()
+        observeSettings()
 
         DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { [weak self] in
             self?.itemManager.startupDiscovery()
@@ -28,6 +30,24 @@ final class StatusBarController {
         button.target = self
         button.sendAction(on: [.leftMouseUp, .rightMouseUp])
         button.toolTip = "TidyBar — click to hide/show, right-click for options"
+    }
+
+    // Refresh the overlay live whenever color or left-edge changes in Settings
+    private func observeSettings() {
+        defaultsObserver = NotificationCenter.default.addObserver(
+            forName: UserDefaults.didChangeNotification,
+            object: nil,
+            queue: .main
+        ) { [weak self] _ in
+            Task { @MainActor [weak self] in self?.refreshOverlayIfShowing() }
+        }
+    }
+
+    private func refreshOverlayIfShowing() {
+        guard isOverflowHidden,
+              let toggleX = statusItem.button?.window?.frame.origin.x else { return }
+        let startX = itemManager.leftmostItemX() ?? overflowStartX
+        overlay.show(from: startX, to: toggleX)
     }
 
     @objc private func handleClick() {
@@ -64,12 +84,11 @@ final class StatusBarController {
     private func showContextMenu() {
         let menu = NSMenu()
 
-        let toggleItem = NSMenuItem(
+        menu.addItem(NSMenuItem(
             title: isOverflowHidden ? "Show Icons" : "Hide Icons",
             action: #selector(menuToggle),
             keyEquivalent: ""
-        )
-        menu.addItem(toggleItem)
+        ))
         menu.addItem(.separator())
 
         menu.addItem(NSMenuItem(
@@ -93,7 +112,6 @@ final class StatusBarController {
         ))
 
         for item in menu.items { item.target = self }
-
         statusItem.menu = menu
         statusItem.button?.performClick(nil)
         statusItem.menu = nil
@@ -110,12 +128,18 @@ final class StatusBarController {
 
     @objc private func menuAbout() {
         NSApp.activate(ignoringOtherApps: true)
-        NSApp.orderFrontStandardAboutPanel(nil)
+        NSApp.orderFrontStandardAboutPanel(options: [
+            .credits: NSAttributedString(
+                string: "A lightweight menubar manager.\n\nHides the icons to the left of the ‹ chevron behind a solid overlay — click to reveal, click again to hide. Customize the overlay color and position in Settings.",
+                attributes: [
+                    .font: NSFont.systemFont(ofSize: NSFont.smallSystemFontSize),
+                    .foregroundColor: NSColor.secondaryLabelColor
+                ]
+            )
+        ])
     }
 
-    @objc private func menuQuit() {
-        NSApp.terminate(nil)
-    }
+    @objc private func menuQuit() { NSApp.terminate(nil) }
 
     // MARK: - Lifecycle
 
