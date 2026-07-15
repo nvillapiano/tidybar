@@ -1,11 +1,13 @@
 {
   "name": "tidybar",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "macOS menu bar declutter utility — hide overflow icons behind a configurable overlay",
   "author": "Nick Villapiano <nvillapiano@gmail.com>",
   "license": "MIT",
   "private": true,
-  "os": ["darwin"],
+  "os": [
+    "darwin"
+  ],
   "scripts": {
     "build": "bash build.sh",
     "migrate": "bash install.sh",
