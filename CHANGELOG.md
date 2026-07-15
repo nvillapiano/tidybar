@@ -9,6 +9,27 @@ TidyBar uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [1.1.0] — 2026-07-14
+
+### Added
+- **Pre-built DMG download via GitHub Actions.** Every `v*` tag push triggers
+  a macOS build on GitHub Actions and publishes `TidyBar.dmg` to GitHub Releases.
+  No Xcode required to install.
+- **`npm run migrate`** — quits any running TidyBar instance, copies the built
+  `TidyBar.app` to `/Applications`, strips quarantine attributes, and relaunches.
+- **`npm run build:full`** — single command that builds and installs:
+  `npm run build` then `npm run migrate`.
+- **`npm run release`** — pushes main and creates the version tag from
+  `package.json`, triggering the GitHub Actions release workflow.
+- **`npm run release:patch`** — manual escape hatch for critical patch releases;
+  bumps patch version, updates `Info.plist`, commits, and tags.
+
+### Fixed
+- **Stable code signing across rebuilds.** `build.sh` now signs with a
+  `TidyBar Dev` self-signed certificate (created once in Keychain Access) so
+  macOS keeps the Accessibility permission grant between rebuilds. Falls back
+  to ad-hoc signing with a warning if the cert is not found.
+
 ## [1.0.0] — 2026-05-16
 
 ### Added
