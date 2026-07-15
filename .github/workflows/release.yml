@@ -1,0 +1,40 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  build:
+    runs-on: macos-latest
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install xcodegen
+        run: brew install xcodegen
+
+      - name: Build TidyBar
+        run: bash build.sh
+
+      - name: Create GitHub Release
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cat > /tmp/release_notes.md << 'NOTES'
+          ## Install
+
+          1. Download **TidyBar.dmg** below
+          2. Open the DMG and drag **TidyBar.app** to /Applications
+          3. Launch TidyBar — right-click → Open on first run to bypass Gatekeeper
+
+          TidyBar will appear as a `‹` chevron in your menubar. Left-click to hide overflow icons, right-click for Settings and more.
+          NOTES
+
+          gh release create "${GITHUB_REF_NAME}" \
+            --title "TidyBar ${GITHUB_REF_NAME}" \
+            --notes-file /tmp/release_notes.md \
+            TidyBar.dmg
