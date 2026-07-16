@@ -59,6 +59,25 @@ final class MenuBarItemManager {
         discoveredItems.values.map { $0.frame.origin.x }.min()
     }
 
+    /// X of the leftmost item on the display whose frame contains `x` (the chevron).
+    ///
+    /// The menu bar extras only live on one display at a time, but items can be
+    /// discovered on several screens across a session. Taking a global minimum
+    /// would stretch the overlay from another monitor's left edge all the way to
+    /// the chevron, covering the entire menu bar. Constrain the span to the
+    /// active display.
+    func leftmostItemX(onScreenContaining x: CGFloat) -> CGFloat? {
+        guard let screen = NSScreen.screens.first(where: {
+            $0.frame.minX <= x && x <= $0.frame.maxX
+        }) else {
+            return leftmostItemX()
+        }
+        return discoveredItems.values
+            .map { $0.frame.origin.x }
+            .filter { screen.frame.minX <= $0 && $0 <= screen.frame.maxX }
+            .min()
+    }
+
     // MARK: - Rescue items stranded by a previous AX-move run
 
     private func rescueStrandedItems() {
