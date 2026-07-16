@@ -20,6 +20,7 @@ Inspired by [Bartender](https://www.macbartender.com/) and [Ice](https://github.
 
 - **One-click toggle** — a single `‹` / `›` chevron hides or restores everything to its left
 - **Solid color overlay** — covers hidden icons with a color you pick; eyedropper included
+- **Multi-monitor** — the overlay is drawn on every display that has a menu bar
 - **Live settings** — color and position changes apply instantly while the overlay is open
 - **Right-click menu** — Hide/Show, Settings, About, and Quit from the chevron
 - **Respects system icons** — Clock, Control Center, Spotlight, and other Apple items are never touched
@@ -96,7 +97,7 @@ Right-click the chevron and choose **Settings…** to configure:
 
 ## How it works
 
-TidyBar places a borderless `NSPanel` at window level 26 (one above the status bar) to cover the overflow zone. No icons are moved or killed — they're simply hidden behind the overlay and fully restored on dismiss.
+TidyBar places a borderless `NSPanel` at window level 26 (one above the status bar) on each display that has a menu bar, covering the overflow zone. No icons are moved or killed — they're simply hidden behind the overlay and fully restored on dismiss.
 
 On startup, TidyBar checks for any menubar icons that were left off-screen by a previous session and restores them via the Accessibility API (rescue mode). This is the only function that requires Accessibility permission — the core hide/show toggle does not.
 
