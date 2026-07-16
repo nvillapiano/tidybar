@@ -46,7 +46,7 @@ final class StatusBarController {
     private func refreshOverlayIfShowing() {
         guard isOverflowHidden,
               let toggleX = statusItem.button?.window?.frame.origin.x else { return }
-        let startX = itemManager.leftmostItemX() ?? overflowStartX
+        let startX = itemManager.leftmostItemX(onScreenContaining: toggleX) ?? overflowStartX
         overlay.show(from: startX, to: toggleX)
     }
 
@@ -66,7 +66,7 @@ final class StatusBarController {
             overlay.hide()
             statusItem.button?.title = "‹"
         } else {
-            let startX = itemManager.leftmostItemX() ?? overflowStartX
+            let startX = itemManager.leftmostItemX(onScreenContaining: toggleX) ?? overflowStartX
             overlay.show(from: startX, to: toggleX)
             statusItem.button?.title = "›"
         }

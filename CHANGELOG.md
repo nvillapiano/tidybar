@@ -9,6 +9,11 @@ TidyBar uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Fixed
+- **Menu bar overlay now covers all displays.** On multi-monitor setups the
+  overlay previously appeared on the main display only; it now renders on every
+  screen that has a menu bar.
+
 ## [1.1.0] — 2026-07-14
 
 ### Added
