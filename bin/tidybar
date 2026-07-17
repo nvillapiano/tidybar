@@ -1,0 +1,74 @@
+#!/usr/bin/env bash
+#
+# tidybar — control the TidyBar menu bar app from the command line.
+#
+#   tidybar on        launch TidyBar (if not already running)
+#   tidybar off       quit TidyBar — graceful, then force if it's hung
+#   tidybar restart   off, then on
+#   tidybar status    report whether TidyBar is running
+#
+# Symlink onto your PATH:  npm run install:cli
+# (or: ln -sf "$PWD/bin/tidybar" <bindir>/tidybar)
+
+set -uo pipefail
+
+APP_NAME="TidyBar"
+APP_PATH="/Applications/${APP_NAME}.app"
+
+is_running() { pgrep -xq "$APP_NAME"; }
+
+tidy_off() {
+  if ! is_running; then
+    echo "ℹ️   ${APP_NAME} isn't running"
+    return 0
+  fi
+  echo "⏹   Quitting ${APP_NAME}…"
+  osascript -e "quit app \"${APP_NAME}\"" 2>/dev/null || true
+  # Wait up to ~3s for a graceful exit before forcing.
+  for _ in 1 2 3 4 5 6; do is_running || break; sleep 0.5; done
+  if is_running; then
+    echo "   didn't quit gracefully — forcing…"
+    pkill -x "$APP_NAME" 2>/dev/null || true
+    sleep 0.5
+  fi
+  if is_running; then
+    echo "❌  ${APP_NAME} is still running"
+    return 1
+  fi
+  echo "✅  ${APP_NAME} stopped"
+}
+
+tidy_on() {
+  if is_running; then
+    echo "ℹ️   ${APP_NAME} is already running"
+    return 0
+  fi
+  if [ ! -d "$APP_PATH" ]; then
+    echo "❌  ${APP_PATH} not found — build & install it first (npm run build:full)"
+    return 1
+  fi
+  echo "🚀  Launching ${APP_NAME}…"
+  open "$APP_PATH"
+}
+
+case "${1:-}" in
+  on)      tidy_on ;;
+  off)     tidy_off ;;
+  restart) tidy_off; sleep 0.5; tidy_on ;;
+  status)
+    if is_running; then
+      echo "✅  ${APP_NAME} is running (pid $(pgrep -x -d' ' "$APP_NAME"))"
+    else
+      echo "⏹   ${APP_NAME} is not running"
+    fi
+    ;;
+  ""|-h|--help|help)
+    echo "usage: tidybar {on|off|restart|status}"
+    exit 0
+    ;;
+  *)
+    echo "tidybar: unknown command '${1}'" >&2
+    echo "usage: tidybar {on|off|restart|status}" >&2
+    exit 2
+    ;;
+esac
