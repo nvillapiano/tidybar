@@ -9,6 +9,12 @@ TidyBar uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+- **`tidybar` command-line control.** `tidybar on` / `off` / `restart` /
+  `status` launch, quit (graceful with a force fallback for a hung app), or
+  check TidyBar without opening Activity Monitor. Install with
+  `npm run install:cli`.
+
 ### Fixed
 - **Menu bar overlay now covers all displays.** On multi-monitor setups the
   overlay previously appeared on the main display only; it now renders on every

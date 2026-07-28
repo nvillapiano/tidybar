@@ -93,6 +93,26 @@ Right-click the chevron and choose **Settings…** to configure:
 - **Color** — pick any color with the system color picker; use the eyedropper to sample your menubar
 - **Left edge** — how far left the overlay extends; nudge with `←` `→` keys
 
+### Command line
+
+Launch, quit, or restart TidyBar without reaching for Activity Monitor:
+
+```bash
+tidybar on        # launch
+tidybar off       # quit (graceful, then force if it's hung)
+tidybar restart   # off, then on
+tidybar status    # is it running?
+```
+
+Install the command once (symlinks `bin/tidybar` onto your PATH):
+
+```bash
+npm run install:cli               # links to /opt/homebrew/bin/tidybar
+TIDYBAR_BIN=~/bin npm run install:cli   # …or choose your own PATH dir
+```
+
+Remove it with `npm run uninstall:cli`.
+
 ---
 
 ## How it works
